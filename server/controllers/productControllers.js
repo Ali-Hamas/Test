@@ -68,7 +68,8 @@ export const getTopRated = async (req, res) => {
 //Get best Sellers
 export const getBestSellers = async (req, res) => {
     try {
-        const products = await Products.find()
+        const topBrands = ['Adidas', 'Nike', 'Skechers', 'Puma']
+        const products = await Products.find({brand:{$in:topBrands }})
             .sort({ reviews: -1 })
             .limit(12);
 
